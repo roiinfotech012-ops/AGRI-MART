@@ -74,7 +74,7 @@ export default function HomePage() {
       description: p.desc,
       buttonText: p.buttonText,
       link: p.link,
-      photo: defaultPromoExtras[p.id]?.photo || '/assets/branding/become_partner_hd.png',
+      photo: p.photo || defaultPromoExtras[p.id]?.photo || '/assets/branding/become_partner_hd.png',
       bgGradient: defaultPromoExtras[p.id]?.bgGradient || 'from-[#f2f8f3] via-[#ffffff] to-[#f4f9f5]',
       mobileObjectPosition: defaultPromoExtras[p.id]?.mobileObjectPosition || 'center center',
     }))
@@ -105,7 +105,7 @@ export default function HomePage() {
                 description: p.desc,
                 buttonText: p.buttonText,
                 link: p.link,
-                photo: defaultPromoExtras[p.id]?.photo || '/assets/branding/become_partner_hd.png',
+                photo: p.photo || defaultPromoExtras[p.id]?.photo || '/assets/branding/become_partner_hd.png',
                 bgGradient: defaultPromoExtras[p.id]?.bgGradient || 'from-[#f2f8f3] via-[#ffffff] to-[#f4f9f5]',
                 mobileObjectPosition: defaultPromoExtras[p.id]?.mobileObjectPosition || 'center center',
               }))
@@ -335,8 +335,7 @@ export default function HomePage() {
                       unoptimized
                       priority
                       sizes="(max-width: 640px) 100vw, (max-width: 1200px) 70vw, 1000px"
-                      className="object-cover group-hover:scale-105 transition-transform duration-700 [object-position:var(--pos)] sm:[object-position:center]"
-                      style={{ '--pos': promo.mobileObjectPosition || 'center' } as React.CSSProperties}
+                      className="object-contain object-center"
                     />
                     {/* Soft gradient mask on the left edge only on tablet/desktop */}
                     <div className="hidden sm:block absolute inset-y-0 left-0 w-8 sm:w-16 bg-gradient-to-r from-white via-white/80 to-transparent pointer-events-none" />

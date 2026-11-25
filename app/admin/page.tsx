@@ -2509,7 +2509,18 @@ export default function AdminPage() {
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     {homePromoBanners.map((promo, pIdx) => (
-                      <div key={promo.id} className="border border-gray-200 rounded-lg p-4 bg-gray-50 space-y-2 text-xs">
+                      <div key={promo.id} className="border border-gray-200 rounded-lg p-4 bg-gray-50 space-y-2.5 text-xs">
+                        <AdminImageUploader
+                          label="Promo Card Image"
+                          value={promo.photo || DEFAULT_HOMEPAGE_CMS.promoBanners.find((d) => d.id === promo.id)?.photo || ''}
+                          onChange={(val) => {
+                            setHomePromoBanners(prev => prev.map((item, i) => (i === pIdx ? { ...item, photo: val } : item)));
+                          }}
+                          folder="banners"
+                          aspect="banner"
+                          helpText="Upload a custom image for this promo card."
+                          compact
+                        />
                         <div>
                           <label className="block text-[10px] font-bold text-amber-700 uppercase mb-0.5">Tag / Subtitle</label>
                           <input
@@ -2902,7 +2913,7 @@ export default function AdminPage() {
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
-                          <div className="md:col-span-1">
+                          <div className="md:col-span-1 space-y-3">
                             <AdminImageUploader
                               label="Machine Spotlight Photo"
                               value={pick.bannerImage}
@@ -2914,6 +2925,18 @@ export default function AdminPage() {
                               }}
                               folder="products"
                               helpText="Upload spotlight machinery image."
+                            />
+                            <AdminImageUploader
+                              label="Brand Logo Image"
+                              value={pick.brandLogo}
+                              onChange={(val) => {
+                                setHomeTopPicksSection(prev => ({
+                                  ...prev,
+                                  picks: prev.picks.map((p, i) => i === pIdx ? { ...p, brandLogo: val } : p)
+                                }));
+                              }}
+                              folder="brands"
+                              compact
                             />
                           </div>
 

@@ -13,6 +13,7 @@ export interface PromoBannerItem {
   desc: string;
   link: string;
   buttonText: string;
+  photo?: string;
 }
 
 export interface SectionHeaderCms {
@@ -205,6 +206,7 @@ export const DEFAULT_HOMEPAGE_CMS: HomepageCmsData = {
       desc: '1,200+ partners across India are already making profit. Partner with us today!',
       link: '/become-a-partner',
       buttonText: 'Partner With Us',
+      photo: '/assets/branding/become_partner_hd.png',
     },
     {
       id: 2,
@@ -213,6 +215,7 @@ export const DEFAULT_HOMEPAGE_CMS: HomepageCmsData = {
       desc: 'Be a pioneer in the booming Indian rural retail marketing.',
       link: '/cms/buy-earn-rent',
       buttonText: 'Explore Opportunities',
+      photo: '/assets/branding/buy_earn_rent_hd.png',
     },
     {
       id: 3,
@@ -221,6 +224,7 @@ export const DEFAULT_HOMEPAGE_CMS: HomepageCmsData = {
       desc: 'Access expert guides, product information and farming insights.',
       link: '/cms/knowledge-bank',
       buttonText: 'Explore Resources',
+      photo: '/assets/branding/knowledge_bank_hd.png',
     },
   ],
   promoHeader: {
