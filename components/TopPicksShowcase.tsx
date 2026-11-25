@@ -214,9 +214,6 @@ export default function TopPicksShowcase({ onOpenSubsidy, header, customPicks }:
                     <span className="text-sm sm:text-base font-black text-[#097b3a]">
                       {currentBrand.priceRange}
                     </span>
-                    <span className="text-[9px] text-amber-800 bg-amber-50 border border-amber-200 font-bold px-1.5 py-0.2 rounded-full">
-                      Subsidy Eligible
-                    </span>
                   </div>
                   <p className="text-[10px] text-gray-600 font-medium mt-0.5 line-clamp-1">
                     {currentBrand.specs}
