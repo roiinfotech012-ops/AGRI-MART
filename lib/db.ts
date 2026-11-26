@@ -85,14 +85,22 @@ export function getPool(): Pool {
     return globalThis.__agrimartPgPool;
   }
 
+  const connectionString = process.env.DATABASE_URL || process.env.POSTGRES_URL;
   const sslEnabled = process.env.DB_SSL === 'true';
-  const poolConfig = process.env.DATABASE_URL
+  const forceCloudSsl = Boolean(
+    connectionString &&
+      (connectionString.includes('sslmode=require') ||
+        connectionString.includes('neon.tech') ||
+        connectionString.includes('supabase.') ||
+        connectionString.includes('prisma.io'))
+  );
+  const poolConfig = connectionString
     ? {
-        connectionString: process.env.DATABASE_URL,
-        ssl: sslEnabled ? { rejectUnauthorized: false } : false,
+        connectionString,
+        ssl: forceCloudSsl || process.env.DB_SSL !== 'false' ? { rejectUnauthorized: false } : false,
         max: 10,
         idleTimeoutMillis: 30000,
-        connectionTimeoutMillis: 10000,
+        connectionTimeoutMillis: 15000,
       }
     : {
         host: process.env.DB_HOST || '168.119.64.101',
@@ -103,7 +111,7 @@ export function getPool(): Pool {
         ssl: sslEnabled ? { rejectUnauthorized: false } : false,
         max: 10,
         idleTimeoutMillis: 30000,
-        connectionTimeoutMillis: 10000,
+        connectionTimeoutMillis: 15000,
       };
 
   globalThis.__agrimartPgPool = new Pool(poolConfig);
