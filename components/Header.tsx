@@ -51,7 +51,7 @@ export default function Header({ onOpenAuth }: HeaderProps) {
   };
 
   return (
-    <header className="w-full bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
+    <header className="w-full bg-white border-b border-gray-200 sticky top-0 z-[60] shadow-sm">
       {/* 1. Top Utility Bar */}
       <div className="bg-[#1f2937] text-white text-[11px] sm:text-xs py-1.5">
         <div className="agri-container flex items-center justify-between">
@@ -208,27 +208,26 @@ export default function Header({ onOpenAuth }: HeaderProps) {
             </div>
 
             {/* Desktop Navigation Links */}
-            <div className="flex items-center">
+            <div className="flex items-center relative z-10">
               {navLinks.map((link) => {
                 const isActive = pathname === link.href;
                 return (
-                  <Link
+                  <a
                     key={link.name}
                     href={link.href}
-                    prefetch={true}
                     onClick={() => {
                       if (link.href === '/products') {
                         window.dispatchEvent(new CustomEvent('agrimart-reset-products'));
                       }
                     }}
-                    className={`px-4 py-3.5 text-sm font-semibold transition-colors ${
+                    className={`px-4 py-3.5 text-sm font-semibold transition-colors cursor-pointer ${
                       isActive 
                         ? 'bg-[#097b3a] text-yellow-300' 
                         : 'hover:bg-[#256c2a] text-white'
                     }`}
                   >
                     {link.name}
-                  </Link>
+                  </a>
                 );
               })}
             </div>

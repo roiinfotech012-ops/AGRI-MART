@@ -557,6 +557,16 @@ export async function createProductInDb(product: Product): Promise<Product> {
   const minSortRes = await pool.query('SELECT COALESCE(MIN(sort_order), 0)::int AS min_order FROM products');
   const nextSortOrder = (minSortRes.rows[0]?.min_order ?? 0) - 1;
 
+  // Ensure slug is always unique so duplicate product names never trigger a unique constraint error
+  let finalSlug = (product.slug || product.name || 'product')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '') || `product-${Date.now()}`;
+  const slugCheck = await pool.query('SELECT id FROM products WHERE slug = $1 LIMIT 1', [finalSlug]);
+  if (slugCheck.rows.length > 0) {
+    finalSlug = `${finalSlug}-${Date.now().toString().slice(-5)}`;
+  }
+
   const res = await pool.query(
     `INSERT INTO products (
       id, name, slug, ripl_code, brand, category, subcategory,
@@ -572,7 +582,7 @@ export async function createProductInDb(product: Product): Promise<Product> {
     [
       product.id,
       product.name,
-      product.slug,
+      finalSlug,
       product.riplCode,
       product.brand || 'AGRIMATE',
       product.category || 'GENERAL',
