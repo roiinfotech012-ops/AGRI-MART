@@ -151,9 +151,6 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
                       Price on Request
                     </span>
                   </div>
-                  <p className="text-xs text-gray-500 mt-1">
-                    Official quotation inclusive of GST, localized delivery logistics, after-sales service, and government subsidy assistance.
-                  </p>
                 </div>
 
                 {/* Primary Call-to-Action: Request a Quote */}
